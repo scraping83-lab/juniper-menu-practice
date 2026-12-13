@@ -1,0 +1,33 @@
+name: chatops
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  stage:
+    if: github.event.issue.pull_request && startsWith(github.event.comment.body, '/stage') && contains('OWNER MEMBER COLLABORATOR', github.event.comment.author_association)
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/pull/${{ github.event.issue.number }}/head
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check and build the menu from the pull request
+        run: python scripts/build_menu.py > build.log 2>&1
+      - name: Refuse the staging copy
+        if: failure()
+        run: gh pr comment $PR --body "Not staged. $(cat build.log)"
+      - name: Publish the staging copy
+        run: bash scripts/publish.sh staging
+      - name: Reply with the staging link
+        run: gh pr comment $PR --body "Staged at https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/staging/"
