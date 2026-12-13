@@ -1,0 +1,23 @@
+name: Menu
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check and build the menu page
+        run: python scripts/build_menu.py
+      - name: Publish the live menu
+        run: bash scripts/publish.sh

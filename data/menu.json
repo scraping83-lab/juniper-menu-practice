@@ -1,0 +1,14 @@
+[
+  {"name": "Sourdough loaf", "section": "Bread", "price": 7.5},
+  {"name": "Rye loaf", "section": "Bread", "price": 8.0},
+  {"name": "Seeded baguette", "section": "Bread", "price": 5.5},
+  {"name": "Focaccia square", "section": "Bread", "price": 4.5},
+  {"name": "Butter croissant", "section": "Pastry", "price": 4.25},
+  {"name": "Pain au chocolat", "section": "Pastry", "price": 4.75},
+  {"name": "Maple scone", "section": "Pastry", "price": 3.95},
+  {"name": "Lemon tart", "section": "Pastry", "price": 5.25},
+  {"name": "Drip coffee", "section": "Drinks", "price": 3.0},
+  {"name": "Oat latte", "section": "Drinks", "price": 5.0},
+  {"name": "Chai", "section": "Drinks", "price": 4.5},
+  {"name": "Cold brew", "section": "Drinks", "price": 4.25}
+]

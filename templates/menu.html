@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juniper Street Bakery</title>
+<style>
+body{margin:0;background:#faf5ec;color:#2f2a24;font-family:Georgia,serif}
+header{background:#3d5a45;color:#faf5ec;padding:28px 20px;text-align:center}
+header h1{margin:0;font-size:30px}header p{margin:6px 0 0;opacity:.85}
+main{max-width:640px;margin:0 auto;padding:20px}
+.filters{display:flex;gap:8px;margin-bottom:16px}
+.filters button{border:1px solid #3d5a45;background:#fff;color:#3d5a45;padding:8px 14px;border-radius:20px;font:inherit;cursor:pointer}
+.filters button.on{background:#3d5a45;color:#fff}
+ul{list-style:none;padding:0;margin:0}
+.item{display:flex;justify-content:space-between;padding:14px 4px;border-bottom:1px solid #e4dccb;font-size:18px}
+.price{font-variant-numeric:tabular-nums;color:#8a5a2b}
+footer{text-align:center;color:#8c8272;padding:20px}
+</style></head><body>
+<header><h1>Juniper Street Bakery</h1><p>This week's menu</p></header>
+<main>
+<div class="filters"><button class="on" data-f="All">All</button><button data-f="Bread">Bread</button><button data-f="Pastry">Pastry</button><button data-f="Drinks">Drinks</button></div>
+<ul id="list">{{ITEMS}}</ul>
+</main>
+<footer>{{COUNT}} items on the menu</footer>
+<script>
+document.querySelectorAll('.filters button').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.filters button').forEach(function(x){x.classList.toggle('on',x===b)});
+document.querySelectorAll('.item').forEach(function(li){li.style.display=(b.dataset.f==='All'||li.dataset.section===b.dataset.f)?'':'none'});});});
+</script></body></html>
