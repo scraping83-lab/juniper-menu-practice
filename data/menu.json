@@ -7,6 +7,8 @@
   {"name": "Pain au chocolat", "section": "Pastry", "price": 4.75},
   {"name": "Maple scone", "section": "Pastry", "price": 3.95},
   {"name": "Lemon tart", "section": "Pastry", "price": 5.25},
+  {"name": "Cardamom knot", "section": "Pastry", "price": 4.25},
+  {"name": "Seeded loaf", "section": "Bread", "price": 8.0},
   {"name": "Drip coffee", "section": "Drinks", "price": 3.0},
   {"name": "Oat latte", "section": "Drinks", "price": 5.0},
   {"name": "Chai", "section": "Drinks", "price": 4.5},
